@@ -112,10 +112,10 @@ class AUtoRun:
 
     def draw(self):
         if self.boy.face_dir == 1:  # right
-            self.boy.image.clip_composite_draw(self.boy.frame * 100, 100, 100, 100,0,'', self.boy.x-25, self.boy.y-25,self.size,self.size)
+            self.boy.image.clip_composite_draw(self.boy.frame * 100, 100, 100, 100,0,'', self.boy.x, self.boy.y + (self.size-100)/3,self.size,self.size)
         else:  # face_dir == -1: # left
-            self.boy.image.clip_composite_draw(self.boy.frame * 100, 0, 100, 100, 0, '', self.boy.x - 25,
-                                               self.boy.y - 25, self.size, self.size)
+            self.boy.image.clip_composite_draw(self.boy.frame * 100, 0, 100, 100, 0, '', self.boy.x ,
+                                               self.boy.y + (self.size-100)/3, self.size, self.size)
 
 
 
