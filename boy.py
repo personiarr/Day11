@@ -97,6 +97,11 @@ class AUtoRun:
         pass
 
     def do(self):
+        if get_time() - self.auto_run_start_time >= 5:
+            self.boy.state_machine.handle_state_event(('TIME_OUT', 0))
+            return
+
+        
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.face_dir * 100 * self.speed
 
@@ -108,8 +113,6 @@ class AUtoRun:
         elif self.boy.x <=0:
             self.boy.face_dir = -self.boy.face_dir
 
-        if get_time() - self.auto_run_start_time >= 5:
-            self.boy.state_machine.handle_state_event(('TIME_OUT', 0))
 
 
     def draw(self):
