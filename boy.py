@@ -15,6 +15,8 @@ def right_up(e):
     return e[0] == 'INPUT' and e[1].type == SDL_KEYUP and e[1].key == SDLK_RIGHT
 def left_up(e):
     return e[0] == 'INPUT' and e[1].type == SDL_KEYUP and e[1].key == SDLK_LEFT
+def a_down(e):
+    return e[0] == 'INPUT' and e[1].type == SDL_KEYDOWN and e[1].key == SDLK_a
 
 class Idle:
 
@@ -120,12 +122,14 @@ class Boy:
         self.IDLE = Idle(self)
         self.SLEEP = Sleep(self)
         self.RUN = Run(self)
+        self.AUTORUN = AUtoRun(self)
         self.state_machine = StateMachine(
             self.IDLE ,
             {
                 self.SLEEP : {space_down : self.IDLE, right_down : self.RUN, left_down : self.RUN},
-                self.IDLE : {time_out : self.SLEEP, right_down : self.RUN, left_down : self.RUN, left_up : self.RUN, right_up : self.RUN},
+                self.IDLE : {a_down : self.AUTORUN, time_out : self.SLEEP, right_down : self.RUN, left_down : self.RUN, left_up : self.RUN, right_up : self.RUN},
                 self.RUN :{left_up : self.IDLE, right_up : self.IDLE, right_down : self.IDLE, left_down : self.IDLE},
+                self.AUTORUN :{time_out : self.IDLE, left_down : self.RUN, right_down : self.RUN}
             })
 
     def update(self):
