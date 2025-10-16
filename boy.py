@@ -89,8 +89,9 @@ class AUtoRun:
         self.boy = boy
         self.speed = 0.01
         self.size = 100
+
     def enter(self, e):
-        pass
+        self.auto_run_start_time = get_time()
 
     def exit(self,e):
         pass
@@ -107,7 +108,8 @@ class AUtoRun:
         elif self.boy.x <=0:
             self.boy.face_dir = -self.boy.face_dir
 
-
+        if get_time() - self.auto_run_start_time >= 2:
+            self.boy.state_machine.handle_state_event(('TIME_OUT', 0))
 
 
     def draw(self):
