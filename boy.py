@@ -87,7 +87,7 @@ class Run:
 class AUtoRun:
     def __init__(self, boy):
         self.boy = boy
-        self.speed = 0.1
+        self.speed = 0.01
         self.size = 100
     def enter(self, e):
         pass
@@ -97,10 +97,10 @@ class AUtoRun:
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
-        self.boy.x += self.boy.face_dir * 10 * self.speed
+        self.boy.x += self.boy.face_dir * 100 * self.speed
 
-        self.speed = self.speed + 0.1
-        #self.size = self.size + 20
+        self.speed = self.speed + 0.001
+        self.size = self.size + 3
 
         if self.boy.x >=800:
             self.boy.face_dir = -self.boy.face_dir
@@ -112,9 +112,10 @@ class AUtoRun:
 
     def draw(self):
         if self.boy.face_dir == 1:  # right
-            self.boy.image.clip_draw(self.boy.frame * 100, 100, self.size, self.size, self.boy.x, self.boy.y)
+            self.boy.image.clip_composite_draw(self.boy.frame * 100, 100, 100, 100,0,'', self.boy.x-25, self.boy.y-25,self.size,self.size)
         else:  # face_dir == -1: # left
-            self.boy.image.clip_draw(self.boy.frame * 100, 0, self.size, self.size, self.boy.x, self.boy.y)
+            self.boy.image.clip_composite_draw(self.boy.frame * 100, 0, 100, 100, 0, '', self.boy.x - 25,
+                                               self.boy.y - 25, self.size, self.size)
 
 
 
