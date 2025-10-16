@@ -87,7 +87,7 @@ class Run:
 class AUtoRun:
     def __init__(self, boy):
         self.boy = boy
-        self.speed = 1
+        self.speed = 0.1
         self.size = 100
     def enter(self, e):
         pass
@@ -97,9 +97,9 @@ class AUtoRun:
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
-        self.boy.x += self.boy.face_dir * 5 * self.speed
+        self.boy.x += self.boy.face_dir * 10 * self.speed
 
-        self.speed = self.speed + 1
+        self.speed = self.speed + 0.1
         #self.size = self.size + 20
 
         if self.boy.x >=800:
