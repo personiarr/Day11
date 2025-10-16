@@ -101,7 +101,7 @@ class AUtoRun:
             self.boy.state_machine.handle_state_event(('TIME_OUT', 0))
             return
 
-        
+
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.face_dir * 100 * self.speed
 
