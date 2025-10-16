@@ -87,12 +87,12 @@ class Run:
 class AUtoRun:
     def __init__(self, boy):
         self.boy = boy
-        self.speed = 0.01
-        self.size = 100
+
 
     def enter(self, e):
         self.auto_run_start_time = get_time()
-
+        self.speed = 0.01
+        self.size = 100
     def exit(self,e):
         pass
 
