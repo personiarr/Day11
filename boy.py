@@ -31,7 +31,7 @@ class Idle:
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
-        if get_time() - self.wait_start_time >= 2:
+        if get_time() - self.wait_start_time >= 5:
             self.boy.state_machine.handle_state_event(('TIME_OUT', 0))
 
 
@@ -108,7 +108,7 @@ class AUtoRun:
         elif self.boy.x <=0:
             self.boy.face_dir = -self.boy.face_dir
 
-        if get_time() - self.auto_run_start_time >= 2:
+        if get_time() - self.auto_run_start_time >= 5:
             self.boy.state_machine.handle_state_event(('TIME_OUT', 0))
 
 
