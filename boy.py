@@ -90,10 +90,7 @@ class AUtoRun:
         self.speed = 1
         self.size = 100
     def enter(self, e):
-        if right_down(e) or left_up(e):
-            self.boy.dir = self.boy.face_dir = 1
-        elif left_down(e) or right_up(e):
-            self.boy.dir = self.boy.face_dir = -1
+        pass
 
     def exit(self,e):
         pass
@@ -102,12 +99,22 @@ class AUtoRun:
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.face_dir * 5 * self.speed
 
+        self.speed = self.speed + 1
+        #self.size = self.size + 20
+
+        if self.boy.x >=800:
+            self.boy.face_dir = -self.boy.face_dir
+        elif self.boy.x <=0:
+            self.boy.face_dir = -self.boy.face_dir
+
+
+
 
     def draw(self):
         if self.boy.face_dir == 1:  # right
-            self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x, self.boy.y)
+            self.boy.image.clip_draw(self.boy.frame * 100, 100, self.size, self.size, self.boy.x, self.boy.y)
         else:  # face_dir == -1: # left
-            self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x, self.boy.y)
+            self.boy.image.clip_draw(self.boy.frame * 100, 0, self.size, self.size, self.boy.x, self.boy.y)
 
 
 
